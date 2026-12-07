@@ -1111,7 +1111,6 @@ window.renderHospHelper = function(container, lang = "ru") {
         <div class="note" style="margin:0 0 4px;">${L.notice}</div>
 
         <div class="hosp-label">${L.step1}</div>
-        <div class="hosp-label">${L.step1}</div>
         <div class="hosp-cats">
           ${HOSP_DATA.categories.map(c => `
             <button type="button" class="hosp-cat-btn ${c.id === state.catId ? "on" : ""}" data-hcat="${c.id}">

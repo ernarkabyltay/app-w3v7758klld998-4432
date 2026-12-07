@@ -200,6 +200,9 @@ function render() {
         </div>
       </div>
     `;
+    if (it.isHospHelper && window.renderHospHelper) {
+      window.renderHospHelper(v.querySelector(".tx"), lang);
+    }
 
     if (it.calc) {
       $("#scalc").innerHTML = `

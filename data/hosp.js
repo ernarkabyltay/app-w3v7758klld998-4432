@@ -91,7 +91,11 @@ const HOSP_DATA = {
     { id: "rahat", name: "ТОО «Медцентр - Рахат»", district: "Ауэзовский" },
     { id: "sadali", name: "МЦ «SadAli group»", district: "Ауэзовский" },
     { id: "asmed", name: "ТОО «АСМЕД Тургут Озала»", district: "Алмалинский" },
-    { id: "medservice", name: "ТОО «Медсервисхирургия»", district: "Бостандыкский" }
+    { id: "medservice", name: "ТОО «Медсервисхирургия»", district: "Бостандыкский" },
+    { id: "open_med", name: "ТОО «Open medical channel»", district: "Ауэзовский" },
+    { id: "medlab", name: "ТОО «Med Lab экспресс»", district: "Ауэзовский" },
+    { id: "alatau_assist", name: "ТОО «Alatau assistance»", district: "Бостандыкский" },
+    { id: "naramed", name: "МЦ «Naramed»", district: "Бостандыкский" }
   ],
 
   categories: [
@@ -696,31 +700,534 @@ const HOSP_DATA = {
           ]
         },
         {
+          id: "ped_somatic_0_3",
+          name: "Гастроэнтерология, пульмонология, гематология, дерматология, эндокринология, кардиология, неврология (0–3 года)",
+          rules: [
+            {
+              hospital: "КГП на ПХВ «Детская городская клиническая больница №2» (ДГКБ №2)",
+              allDistricts: true,
+              condition: "Все районы города."
+            }
+          ]
+        },
+        {
+          id: "ped_foundlings",
+          name: "Дети-подкидыши (здоровые, 0–17 лет)",
+          rules: [
+            {
+              hospital: "КГП на ПХВ «Детская городская клиническая больница №2» (ДГКБ №2)",
+              districts: ["Алатауский", "Наурызбайский", "Ауэзовский"],
+              condition: "Алатауский, Наурызбайский и Ауэзовский районы (здоровые)."
+            },
+            {
+              hospital: "КГП на ПХВ «Центр детской неотложной медицинской помощи» (ЦДНМП)",
+              districts: ["Медеуский", "Алмалинский", "Жетысуский", "Бостандыкский", "Турксибский"],
+              condition: "Медеуский, Алмалинский, Жетысуский, Бостандыкский и Турксибский районы (здоровые)."
+            }
+          ]
+        },
+        {
+          id: "ped_infection",
+          name: "Детская инфекция и COVID-19 (0–17 лет)",
+          note: "При необходимости хирургической курации детей с инфекцией: ЦДНМП (Медеуский, Бостандыкский, Турксибский, Алмалинский, Ауэзовский р-ны) и ДГКБ №2 (Алатауский, Жетысуский, Наурызбайский р-ны).",
+          rules: [
+            {
+              hospital: "КГП на ПХВ «Детская городская клиническая инфекционная больница» на Бухар жырау",
+              districts: ["Бостандыкский", "Медеуский", "Алмалинский", "Ауэзовский"],
+              condition: "Бостандыкский, Медеуский, Алмалинский и Ауэзовский районы (включая COVID-19 средней/тяжёлой степени без хирургии)."
+            },
+            {
+              hospital: "КГП на ПХВ «ДГКИБ» — модульный центр (филиал «Апорт»)",
+              districts: ["Алатауский", "Наурызбайский"],
+              condition: "Наурызбайский район; Алатауский район (ВЫШЕ границы БАК — ул. Б. Момышулы – Монке би)."
+            },
+            {
+              hospital: "КГП на ПХВ «ДГКИБ» — модульный центр (филиал «Саялы»)",
+              districts: ["Жетысуский", "Турксибский", "Алатауский"],
+              condition: "Жетысуский, Турксибский районы; Алатауский район (НИЖЕ границы БАК — ул. Б. Момышулы – Монке би)."
+            }
+          ]
+        },
+        {
+          id: "neonat_jaundice",
+          name: "Неонатология: новорождённые 0–28 дней (желтуха, ишемия мозга)",
+          rules: [
+            {
+              hospital: "КГП на ПХВ «Городской перинатальный центр» (ГПЦ)",
+              clinics: ["gp6", "gp10", "gp14", "gp15", "gp18", "gp22", "gp23", "gp25", "gp26", "gp27", "zhetysu_pmsp", "gkb7", "gp36", "medline", "sadali", "nurlab2", "hak", "gp55", "sunkar2", "bioritm", "maksat", "asia_med", "medservice", "rahat", "sayaly", "doctor_house", "medcity"],
+              condition: "ГП №6, ГП №10, ГП №14, ГП №15, ГП №18, ГП №22, ГП №23, ГП №25, ГП №26, ГП №27, ЦПМСП Жетысуского р-на, ГКБ №7, ГП №36 и прикреплённые МЦ."
+            },
+            {
+              hospital: "КГП на ПХВ «Центр перинатологии и детской кардиохирургии» (ЦПиДКХ)",
+              clinics: ["gp3", "gp4", "gp5", "gp7", "gp8", "gp12", "gp16", "gp17", "gp29", "gp30", "gp37", "gp31", "gpvov", "gp34", "udp", "ls_clinic", "keruen", "kausar", "smart_health", "nurlab1", "rsvc", "dostar", "asmed", "a_clinic", "kazmed", "almaty_clinic", "amd", "qamqor", "orazymbetov"],
+              condition: "ГП №3, ГП №4, ГП №5, ГП №7, ГП №8, ГП №12, ГП №16, ГП №17, ГП №29, ГП №30, ГП №37, ГП №31, ГП ВОВ, ЦСП, Нац. госпиталь УДП РК и прикреплённые МЦ."
+            },
+            {
+              hospital: "КГП на ПХВ «Городской перинатальный центр №2» (ГПЦ №2)",
+              clinics: ["gp1", "gp2", "gp9", "gp11", "gp13", "gp19", "gp20", "gp21", "gp24", "gkb5", "gp28", "gp32", "gkb8", "kulager", "gp35", "gbalatau", "algamed", "kaznmu", "rdc"],
+              condition: "ГП №1, ГП №2, ГП №9, ГП №11, ГП №13, ГП №19, ГП №20, ГП №21, ГП №24, ГКБ №5, ГП №28, ГП №32, ГКБ №8, ЦПМСП Кулагер, ГП №35, ГБ Алатау, Алгамед, КазНМУ, РДЦ."
+            }
+          ]
+        }
+      ]
+    },
+
+    // =========================================================================
+    // 3. ГИНЕКОЛОГИЯ (Приложение №3)
+    // =========================================================================
+    {
+      id: "gyn",
+      icon: "🩺",
+      title: { kk: "Гинекология", ru: "Гинекология" },
+      profiles: [
+        {
+          id: "gyn_emerg_adult",
+          name: "Экстренная гинекология, самопроизвольные и криминальные аборты (включая подростков до 18 лет)",
+          note: "Женщины, прикреплённые к поликлиникам Алматинской области, при наличии экстренных показаний транспортируются в АМКБ.",
+          rules: [
+            {
+              hospital: "КГП на ПХВ «Городская клиническая больница №4»",
+              clinics: ["gp9", "gp11", "gp19", "gp20", "gp21", "gp24", "gp32", "gp28", "kulager"],
+              condition: "ГП №9, ГП №11, ГП №19, ГП №20, ГП №21, ГП №24, ГП №32, ГП №28, Центр ПМСП «Кулагер»."
+            },
+            {
+              hospital: "КГП на ПХВ «Городская клиническая больница №7»",
+              clinics: ["gp6", "gp10", "gp15", "gp16", "gp18", "gp26", "gp27", "gp36", "gkb7", "gp55", "hak", "medline", "sunkar2", "rahat", "sadali", "medcity", "doctor_house", "asia_med"],
+              condition: "ГП №6, ГП №10, ГП №15, ГП №16, ГП №18, ГП №26, ГП №27, ГП №36, ГКБ №7, Поликлиника №55, МЦ ХАК, Medline, СУНКАР-II, Рахат, Sadali, Med City, D0CT0R H@USE, Азия Мед."
+            },
+            {
+              hospital: "КГП на ПХВ «Городская клиническая больница №2»",
+              clinics: ["gp3", "gp5", "gp8", "gp22", "gp23", "gp30", "zhetysu_pmsp", "gpvov", "gp31", "gp34", "keruen", "asmed", "kaznmu", "nurlab1", "rsvc", "kausar", "amd", "rdc", "algamed"],
+              condition: "ГП №3, ГП №5, ГП №8, ГП №22, ГП №23, ГП №30, ЦПМСП Жетысуского р-на, ГП ВОВ, ЦПМСП Алмалинского р-на, ЦСП, Керуен медикус, АСМЕД, КазНМУ, NURLAB №1, РСВЦ, Каусар плюс, AMD, РДЦ, Алгамед."
+            },
+            {
+              hospital: "КГП на ПХВ «Центральная городская клиническая больница» (ЦГКБ)",
+              clinics: ["gp1", "gp2", "gp4", "gp7", "gp12", "almaty_clinic", "gp17", "gp35", "gp37", "gkb5", "gbalatau", "smart_health", "dostar", "a_clinic", "ls_clinic", "qamqor", "medservice", "kazmed", "orazymbetov", "bioritm", "udp"],
+              condition: "ГП №1, ГП №2, ГП №4, ГП №7, ГП №12, ГП №17, ГП №35, ГП №37, ГКБ №5, ГБ Алатау, Нац. госпиталь УДП РК и прикреплённые медцентры."
+            },
+            {
+              hospital: "ТОО «Городская клиническая больница №8»",
+              clinics: ["gp13", "gkb8", "gp14", "gp25", "gp29", "nurlab2", "sayaly", "maksat"],
+              condition: "ГП №13, ТОО «ГКБ №8», ГП №14, ГП №25, ГП №29, ТОО «NURLAB MEDICAL CLINIC №2», ТОО «Поликлиника Саялы», ТОО «Максат МеД»."
+            }
+          ]
+        },
+        {
+          id: "gyn_child_0_14",
+          name: "Экстренная гинекология девочек (0 – 14 лет 11 мес 31 день)",
+          rules: [
+            {
+              hospital: "КГП на ПХВ «Центр детской неотложной медицинской помощи» (ЦДНМП)",
+              districts: ["Медеуский", "Алмалинский", "Жетысуский", "Бостандыкский", "Турксибский"],
+              condition: "Медеуский, Алмалинский, Жетысуский, Бостандыкский и Турксибский районы города."
+            },
+            {
+              hospital: "КГП на ПХВ «Детская городская клиническая больница №2» (ДГКБ №2)",
+              districts: ["Алатауский", "Наурызбайский", "Ауэзовский"],
+              condition: "Алатауский, Наурызбайский и Ауэзовский районы города."
+            }
+          ]
+        },
+        {
+          id: "gyn_teen_gcrch",
+          name: "Подростки 15–17 лет, ювенильные кровотечения, угроза невынашивания до 21 нед. 6 дн.",
+          rules: [
+            {
+              hospital: "КГП на ПХВ «Городской центр репродукции человека» (ГЦРЧ)",
+              allDistricts: true,
+              condition: "Все районы города: экстренные и плановые гинекологические больные 15–17 лет; подростки до 18 лет с ювенильными кровотечениями (круглосуточно); беременные из группы риска по невынашиванию до 21 нед. 6 дн. со всего города."
+            }
+          ]
+        },
+        {
+          id: "gyn_missed_abortion",
+          name: "Неразвивающаяся беременность / самопроизвольный аборт до 21 нед. 6 дн.",
+          note: "При наличии ОРВИ / COVID-19 или тяжёлой экстрагенитальной патологии (гематология, эндокринология, кардиология, нефрология, неврология, урология, сосудистая, гастроэнтерология) — госпитализация в профильное отделение многопрофильного стационара!",
+          rules: [
+            {
+              hospital: "Отделения экстренной гинекологии многопрофильных стационаров по району / ГП",
+              allDistricts: true,
+              condition: "Требует экстренной госпитализации (по службе 103 или направлению ПМСП) в отделение экстренной гинекологии по прикреплению (ЦГКБ, ГКБ №2, ГКБ №4, ГКБ №7, ГКБ №8)."
+            }
+          ]
+        }
+      ]
+    },
+
+    // =========================================================================
+    // 4. БЕРЕМЕННАЯ ЖЕНЩИНА (Приложение №3)
+    // =========================================================================
+    {
+      id: "pregnant",
+      icon: "🤰",
+      title: { kk: "Жүкті әйел", ru: "Беременная женщина" },
+      profiles: [
+        {
+          id: "preg_level2",
+          name: "Родовспоможение II уровня (с 34 недель беременности)",
+          note: "Показания: физиологические роды, ложные схватки, преждевременные роды 34–36 нед., ПРПО 34–36 нед., умеренная АГ/лёгкая преэклампсия, компенсированный ГСД, тазовое предлежание, 1–2 рубца на матке, 4-е предстоящие роды, ВИЧ-инфицированные.",
+          rules: [
+            {
+              hospital: "КГП на ПХВ «Родильный дом №1»",
+              clinics: ["gp3", "gp5", "gp7", "gp8", "gp12", "gp30", "kausar", "algamed", "gp31", "gkb5", "gpvov", "gp34", "almaty_clinic", "keruen", "amd", "dostar", "udp", "ls_clinic", "qamqor", "a_clinic", "kazmed", "smart_health", "nurlab1", "rsvc", "kaznmu", "rdc", "orazymbetov"],
+              condition: "ГП №3, ГП №5, ГП №7, ГП №8, ГП №12, ГП №30, ГКБ №5, ЦПМСП Алмалинского р-на, ГП ВОВ, ЦСП (ГП №34), Нац. госпиталь УДП РК, КазНМУ, РДЦ и прикреплённые медцентры."
+            },
+            {
+              hospital: "КГП на ПХВ «Родильный дом №4»",
+              clinics: ["gp9", "gp11", "gp13", "gp19", "gp20", "gp21", "gp24", "gp25", "gp28", "gp32", "kulager", "gkb8"],
+              condition: "ГП №9, ГП №11, ГП №13, ГП №19, ГП №20, ГП №21, ГП №24, ГП №25, ГП №28, ГП №32, Центр ПМСП «Кулагер», ТОО «ГКБ №8»."
+            },
+            {
+              hospital: "КГП на ПХВ «Родильный дом №5»",
+              clinics: ["gp6", "gp10", "gp15", "gp18", "gp22", "gp23", "gp26", "gkb7", "nurlab2", "maksat", "hak", "asia_med", "sunkar2", "sadali", "sayaly", "medservice", "medline", "asmed", "gp55", "bioritm", "medcity", "doctor_house"],
+              condition: "ГП №6, ГП №10, ГП №15, ГП №18, ГП №22, ГП №23, ГП №26, ГКБ №7, NURLAB №2, Максат МеД, ХАК, Азия Мед, СУНКАР-II, SadAli, Саялы, Медсервисхирургия, MedLine, АСМЕД, Поликлиника №55, Биоритм, Med City, D0CT0R H@USE."
+            }
+          ]
+        },
+        {
+          id: "preg_level3",
+          name: "Родовспоможение III уровня — Группа высокого риска (с 22 недель)",
+          note: "Показания: преждевременные роды / ПРПО в 22–33 нед. 6 дн., эклампсия, тяжёлая преэклампсия с 22 нед., кровотечения (предлежание/отслойка плаценты), 3 и более рубцов, декомпенсированная ЭГП, АГ III ст., 5 и более родов, многоплодная беременность, резус-иммунизация, ЭКО 22–35 нед. 6 дн.",
+          rules: [
+            {
+              hospital: "КГП на ПХВ «Городской перинатальный центр» (ГПЦ)",
+              clinics: ["gp6", "gp10", "gp14", "gp15", "gp18", "gp22", "gp23", "gp25", "gp26", "gp27", "zhetysu_pmsp", "gkb7", "gp36", "nurlab2", "maksat", "hak", "asia_med", "sunkar2", "sadali", "sayaly", "medservice", "medline", "gp55", "rahat", "bioritm", "medcity", "doctor_house"],
+              condition: "ГП №6, ГП №10, ГП №14 (+ физиол. роды), ГП №15, ГП №18, ГП №22, ГП №23, ГП №25, ГП №26, ГП №27 (+ физиол. роды), ЦПМСП Жетысуского р-на (+ физиол. роды), ГКБ №7, ГП №36 (+ физиол. роды) и прикреплённые МЦ."
+            },
+            {
+              hospital: "КГП на ПХВ «Центр перинатологии и детской кардиохирургии» (ЦПиДКХ)",
+              clinics: ["gp3", "gp4", "gp5", "gp7", "gp8", "gp12", "gp16", "gp17", "gp29", "gp30", "gp37", "gp31", "gpvov", "gp34", "kazmed", "almaty_clinic", "udp", "ls_clinic", "keruen", "kausar", "smart_health", "nurlab1", "rsvc", "amd", "dostar", "asmed", "a_clinic", "qamqor", "orazymbetov"],
+              condition: "ГП №3, ГП №4 (+ физиол.), ГП №5, ГП №7, ГП №8, ГП №12, ГП №16 (+ физиол.), ГП №17 (+ физиол.), ГП №29 (+ физиол.), ГП №30, ГП №37 (+ физиол.), ГП №31, ГП ВОВ, ЦСП, УДП РК и МЦ. Также все беременные с ВПР сердца плода со всех районов!"
+            },
+            {
+              hospital: "КГП на ПХВ «Городской перинатальный центр №2» (ГПЦ №2)",
+              clinics: ["gp1", "gp2", "gp9", "gp11", "gp13", "gp19", "gp20", "gp21", "gp24", "gkb5", "gkb8", "kulager", "gp28", "gp32", "gp35", "gbalatau", "algamed", "kaznmu", "rdc", "naramed"],
+              condition: "ГП №1 (+ физиол.), ГП №2 (+ физиол.), ГП №9, ГП №11, ГП №13, ГП №19, ГП №20, ГП №21, ГП №24, ГКБ №5, ТОО ГКБ №8, ЦПМСП Кулагер, ГП №28, ГП №32, ГП №35 (+ физиол.), ГБ Алатау (+ физиол.), Алгамед, КазНМУ, РДЦ, Naramed."
+            }
+          ]
+        },
+        {
+          id: "preg_egp_severe",
+          name: "Беременные группы высокого риска с тяжёлой экстрагенитальной патологией (ЭГП)",
+          note: "Включая подростков с тяжёлой экстрагенитальной патологией. Ранний токсикоз средней и тяжёлой степени — в многопрофильные клиники по территориальности.",
+          rules: [
+            {
+              hospital: "КГП на ПХВ «Городская клиническая больница №4»",
+              clinics: ["gp9", "gp11", "gp19", "gp20", "gp21", "gp24", "gp32", "gp28", "kulager"],
+              condition: "ГП №9, ГП №11, ГП №19, ГП №20, ГП №21, ГП №24, ГП №32, ГП №28, Центр ПМСП «Кулагер»."
+            },
+            {
+              hospital: "КГП на ПХВ «Городская клиническая больница №7»",
+              clinics: ["gp6", "gp10", "gp15", "gp16", "gp18", "gp26", "gp27", "gp36", "gkb7", "gp55", "hak", "medline", "medlab", "sunkar2", "rahat", "sadali", "medcity", "doctor_house", "asia_med"],
+              condition: "ГП №6, ГП №10, ГП №15, ГП №16, ГП №18, ГП №26, ГП №27, ГП №36, ГКБ №7, Поликлиника №55, ХАК, Medline, Med Lab экспресс, СУНКАР-II, Рахат, Sadali, Med City, D0CT0R H@USE, Азия Мед."
+            },
+            {
+              hospital: "КГП на ПХВ «Городская клиническая больница №2»",
+              clinics: ["gp3", "gp5", "gp8", "gp22", "gp23", "gp30", "zhetysu_pmsp", "gpvov", "gp31", "gp34", "keruen", "asmed", "kaznmu", "nurlab1", "rsvc", "kausar", "amd", "rdc", "algamed"],
+              condition: "ГП №3, ГП №5, ГП №8, ГП №22, ГП №23, ГП №30, ЦПМСП Жетысуского р-на, ГП ВОВ, ЦПМСП Алмалинского р-на, ЦСП, Керуен медикус, АСМЕД, КазНМУ, NURLAB №1, РСВЦ, Каусар плюс, AMD, РДЦ, Алгамед."
+            },
+            {
+              hospital: "КГП на ПХВ «Центральная городская клиническая больница» (ЦГКБ)",
+              clinics: ["gp1", "gp2", "gp4", "gp7", "gp12", "gp17", "gp37", "gkb5", "gbalatau", "gp35", "almaty_clinic", "smart_health", "dostar", "a_clinic", "ls_clinic", "qamqor", "medservice", "kazmed", "orazymbetov", "udp", "naramed", "alatau_assist", "bioritm"],
+              condition: "ГП №1, ГП №2, ГП №4, ГП №7, ГП №12, ГП №17, ГП №37, ГКБ №5, ГБ Алатау, ГП №35, Нац. госпиталь УДП РК и прикреплённые медцентры."
+            },
+            {
+              hospital: "ТОО «Городская клиническая больница №8»",
+              clinics: ["gp13", "gp14", "gp25", "gp29", "nurlab2", "sayaly", "maksat", "gkb8"],
+              condition: "ГП №13, ГП №14, ГП №25, ГП №29, ТОО «NURLAB MEDICAL CLINIC №2», ТОО «Поликлиника Саялы», ТОО «Максат МеД», ТОО «ГКБ №8»."
+            }
+          ]
+        },
+        {
+          id: "preg_covid_orvi",
+          name: "Беременные с ОРВИ, гриппом или COVID-19",
+          rules: [
+            {
+              hospital: "КГП на ПХВ «ГКИБ им. И. Жекеновой» (РВ-90, ул. Дегдар 10)",
+              allDistricts: true,
+              condition: "Беременные ДО 22 недель и родильницы до 42 дней с симптомами ОРВИ, гриппа или подтверждённым COVID-19 (без хирургической/тяжёлой ЭГП патологии)."
+            },
+            {
+              hospital: "КГП на ПХВ «Родильный дом №4»",
+              allDistricts: true,
+              condition: "Беременные С 22 НЕДЕЛЬ со всех районов города, нуждающиеся в стационарном лечении с симптомами ОРВИ, гриппа или подтверждённым COVID-19."
+            },
+            {
+              hospital: "КГП на ПХВ «Городской перинатальный центр» (ГПЦ)",
+              allDistricts: true,
+              condition: "Беременные с 22 недель из группы высокого риска (с ложными схватками, начавшейся родовой деятельностью) с симптомами ОРВИ или COVID-19."
+            },
+            {
+              hospital: "Многопрофильные стационары (ЦГКБ, ГКБ №2, ГКБ №4, ГКБ №7)",
+              allDistricts: true,
+              condition: "Беременные до 36 нед. 6 дн. и родильницы до 42 дней с тяжёлой ЭГП и сопутствующим ОРВИ/COVID-19 — в многопрофильные больницы по профилю основного заболевания."
+            }
+          ]
+        },
+        {
+          id: "preg_abortion_22",
+          name: "Прерывание беременности до 22 недель (без ЭГП / высокий риск)",
+          rules: [
+            {
+              hospital: "Роддом №1 / Роддом №4 / Роддом №5 (по прикреплению ПМСП)",
+              allDistricts: true,
+              condition: "Беременные (включая подростков) БЕЗ экстрагенитальной патологии — в роддом II уровня по прикреплению поликлиники (аналогично разделу «Родовспоможение II уровня»)."
+            },
+            {
+              hospital: "ГПЦ / ЦПиДКХ / ГПЦ №2 (по прикреплению ПМСП)",
+              allDistricts: true,
+              condition: "Беременные из ГРУППЫ ВЫСОКОГО РИСКА до 22 недель — в перинатальный центр III уровня по прикреплению поликлиники."
+            },
+            {
+              hospital: "КГП на ПХВ «Городской центр репродукции человека» (ГЦРЧ)",
+              allDistricts: true,
+              condition: "По медико-генетическим показаниям до 21 нед. 6 дн. из всех поликлиник города (кроме рубца на матке, предлежания плаценты, тяжёлой ЭГП и многорожавших)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+// =========================================================================
+// ИНТЕРАКТИВНЫЙ РЕНДЕР ПОМОЩНИКА МАРШРУТИЗАЦИИ
+// =========================================================================
+window.renderHospHelper = function(container, lang = "ru") {
+  if (!container) return;
+
+  const L = {
+    kk: {
+      step1: "1. Бағытты таңдаңыз:",
+      step2: "2. Бейінді (профиль) таңдаңыз:",
+      step3: "3. Аудан және емхана (ГП):",
+      allDistricts: "Барлық аудандар",
+      allClinics: "Барлық емханалар (ГП)",
+      specialGroup: "★ Бұл бейінде ерекшелігі бар емханалар",
+      otherGroup: "Басқа емханалар / МО",
+      resultTitle: "Госпитализациялау орны:",
+      notFound: "Таңдалған сүзгі бойынша стационар табылмады. Ауданды немесе емхананы өзгертіп көріңіз.",
+      reset: "Сүзгіні тазалау"
+    },
+    ru: {
+      step1: "1. Выберите направление:",
+      step2: "2. Выберите профиль:",
+      step3: "3. Район и поликлиника (ГП):",
+      allDistricts: "Все районы города",
+      allClinics: "Все поликлиники (ГП)",
+      specialGroup: "★ Поликлиники с особым порядком в этом профиле",
+      otherGroup: "Остальные поликлиники и медцентры",
+      resultTitle: "Куда госпитализировать:",
+      notFound: "По выбранным параметрам стационар не найден. Попробуйте сбросить фильтр поликлиники или района.",
+      reset: "Сбросить фильтры"
+    }
+  }[lang] || {
+    step1: "1. Выберите направление:",
+    step2: "2. Выберите профиль:",
+    step3: "3. Район и поликлиника (ГП):",
+    allDistricts: "Все районы города",
+    allClinics: "Все поликлиники (ГП)",
+    specialGroup: "★ Поликлиники с особым порядком в этом профиле",
+    otherGroup: "Остальные поликлиники и медцентры",
+    resultTitle: "Куда госпитализировать:",
+    notFound: "По выбранным параметрам стационар не найден.",
+    reset: "Сбросить фильтры"
+  };
+
+  let state = {
+    catId: HOSP_DATA.categories[0].id,
+    profId: HOSP_DATA.categories[0].profiles[0].id,
+    district: "",
+    clinicId: ""
+  };
+
+  function getSpecialClinicIds(profile) {
+    const set = new Set();
+    profile.rules.forEach(r => {
+      (r.clinics || []).forEach(c => set.add(c));
+      (r.excludeClinics || []).forEach(c => set.add(c));
+      if (r.onlyClinicsForDistricts) {
+        Object.values(r.onlyClinicsForDistricts).forEach(arr => arr.forEach(c => set.add(c)));
+      }
+    });
+    return set;
+  }
+
+  function matchRules(profile, district, clinicId) {
+    const clinicObj = clinicId ? HOSP_DATA.clinics.find(c => c.id === clinicId) : null;
+    const effDistrict = clinicObj ? clinicObj.district : district;
+
+    if (!effDistrict && !clinicId) return profile.rules;
+
+    return profile.rules.filter(r => {
+      if (r.allDistricts) {
+        if (effDistrict && r.excludeDistricts && r.excludeDistricts.includes(effDistrict)) return false;
+        if (clinicId && r.excludeClinics && r.excludeClinics.includes(clinicId)) return false;
+        return true;
+      }
+
+      if (clinicId) {
+        if (r.clinics && r.clinics.includes(clinicId)) return true;
+        if (r.excludeClinics && r.excludeClinics.includes(clinicId)) return false;
+        if (r.onlyClinicsForDistricts && effDistrict && r.onlyClinicsForDistricts[effDistrict]) {
+          return r.onlyClinicsForDistricts[effDistrict].includes(clinicId);
+        }
+        if (r.districts && effDistrict && r.districts.includes(effDistrict)) return true;
+        return false;
+      }
+
+      if (effDistrict) {
+        if (r.districts && r.districts.includes(effDistrict)) return true;
+        if (r.clinics) {
+          return r.clinics.some(cid => {
+            const c = HOSP_DATA.clinics.find(x => x.id === cid);
+            return c && c.district === effDistrict;
+          });
+        }
+      }
+      return false;
+    });
+  }
+
+  function draw() {
+    const cat = HOSP_DATA.categories.find(c => c.id === state.catId) || HOSP_DATA.categories[0];
+    const prof = cat.profiles.find(p => p.id === state.profId) || cat.profiles[0];
+    state.profId = prof.id;
+
+    const specialIds = getSpecialClinicIds(prof);
+    const availableClinics = state.district
+      ? HOSP_DATA.clinics.filter(c => c.district === state.district)
+      : HOSP_DATA.clinics;
+
+    const specialClinics = availableClinics.filter(c => specialIds.has(c.id));
+    const regularClinics = availableClinics.filter(c => !specialIds.has(c.id));
+    const matched = matchRules(prof, state.district, state.clinicId);
+
+    container.innerHTML = `
+      <div class="hosp-box">
+        <div class="hosp-label">${L.step1}</div>
+        <div class="hosp-cats">
+          ${HOSP_DATA.categories.map(c => `
+            <button type="button" class="hosp-cat-btn ${c.id === state.catId ? "on" : ""}" data-hcat="${c.id}">
+              <span>${c.icon}</span>
+              <b>${c.title[lang] || c.title.ru}</b>
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="hosp-label">${L.step2}</div>
+        <select class="hosp-select" id="hProfSel">
+          ${cat.profiles.map(p => `<option value="${p.id}" ${p.id === state.profId ? "selected" : ""}>${p.name}</option>`).join("")}
+        </select>
+
+        <div class="hosp-label">${L.step3}</div>
+        <div class="hosp-filters">
+          <select class="hosp-select" id="hDistSel">
+            <option value="">${L.allDistricts}</option>${HOSP_DATA.districts.map(d => `<option value="${d}" ${d === state.district ? "selected" : ""}>${d} район</option>`).join("")}
+          </select>
+
+          <select class="hosp-select" id="hClinSel">
+            <option value="">${L.allClinics}</option>${specialClinics.length ? `
+              <optgroup label="${L.specialGroup}">
+                ${specialClinics.map(c => `<option value="${c.id}" ${c.id === state.clinicId ? "selected" : ""}>★ ${c.name} (${c.district})</option>`).join("")}
+              </optgroup>
+            ` : ""}
+            <optgroup label="${L.otherGroup}">
+              ${regularClinics.map(c => `<option value="${c.id}" ${c.id === state.clinicId ? "selected" : ""}>${c.name} (${c.district})</option>`).join("")}
+            </optgroup>
+          </select>
+
+          ${(state.district || state.clinicId) ? `<button type="button" class="hosp-reset" id="hResetBtn">✕ ${L.reset}</button>` : ""}
+        </div>
+
+        ${prof.note ? `<div class="scheme alert"><b>Важно:</b> ${prof.note}</div>` : ""}
+
+        <div class="hosp-res-title">${L.resultTitle}</div>
+        <div class="hosp-results">
+          ${matched.length ? matched.map(r => `
+            <div class="hosp-res-card">
+              <div class="hosp-res-hosp">🏥 ${r.hospital}</div>
+              <div class="hosp-res-cond">${r.condition}</div>
+            </div>
+          `).join("") : `<div class="empty">${L.notFound}</div>`}
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll("[data-hcat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.catId = btn.dataset.hcat;
+        const nextCat = HOSP_DATA.categories.find(c => c.id === state.catId);
+        state.profId = nextCat.profiles[0].id;
+        draw();
+      });
+    });
+
+    container.querySelector("#hProfSel").addEventListener("change", e => {
+      state.profId = e.target.value;
+      draw();
+    });
+
+    container.querySelector("#hDistSel").addEventListener("change", e => {
+      state.district = e.target.value;
+      if (state.clinicId) {
+        const c = HOSP_DATA.clinics.find(x => x.id === state.clinicId);
+        if (c && state.district && c.district !== state.district) state.clinicId = "";
+      }
+      draw();
+    });
+
+    container.querySelector("#hClinSel").addEventListener("change", e => {
+      state.clinicId = e.target.value;
+      if (state.clinicId) {
+        const c = HOSP_DATA.clinics.find(x => x.id === state.clinicId);
+        if (c) state.district = c.district;
+      }
+      draw();
+    });
+
+    const resetBtn = container.querySelector("#hResetBtn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        state.district = "";
+        state.clinicId = "";
+        draw();
+      });
+    }
+  }
+
+  draw();
+};
+
+// =========================================================================
+// РЕГИСТРАЦИЯ ВКЛАДКИ ДЛЯ ГЛАВНОГО ЭКРАНА
+// =========================================================================
 window.SECTIONS.kk.hosp = {
-       name: "Госпитализациялау",
-       short: "Госпитализация",
-       icon: "🚑",
-       color: "var(--doc)",
-       items: [
-         {
-           icon: "🚑",
-           title: "Маршрутизация госпитализации",
-           sub: "Ересек • Бала • Гинекология • Жүкті әйел",
-           isHospHelper: true
-         }
-       ]
-     };
-     window.SECTIONS.ru.hosp = {
-       name: "Госпитализация",
-       short: "Госпитализация",
-       icon: "🚑",
-       color: "var(--doc)",
-       items: [
-         {
-           icon: "🚑",
-           title: "Маршрутизация госпитализации",
-           sub: "Взрослый • Ребёнок • Гинекология • Беременная",
-           isHospHelper: true
-         }
-       ]
-     };
+  name: "Госпитализациялау",
+  short: "Госпитализация",
+  icon: "🚑",
+  color: "var(--doc)",
+  items: [
+    {
+      icon: "🚑",
+      title: "Маршрутизация госпитализации",
+      sub: "Ересек • Бала • Гинекология • Жүкті әйел",
+      isHospHelper: true
+    }
+  ]
+};
+
+window.SECTIONS.ru.hosp = {
+  name: "Госпитализация",
+  short: "Госпитализация",
+  icon: "🚑",
+  color: "var(--doc)",
+  items: [
+    {
+      icon: "🚑",
+      title: "Маршрутизация госпитализации",
+      sub: "Взрослый • Ребёнок • Гинекология • Беременная",
+      isHospHelper: true
+    }
+  ]
+};
